@@ -107,7 +107,7 @@ function chrome(){
  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
  $('#tagline').textContent = L1.tag;
  $('#waTop').innerHTML = waIcon + '<span>' + L1.waTop + '</span>'; $('#waTop').href = waLink(L1.waGen);
- $('#foot').textContent = `${CONFIG.name} · ${CONFIG.ren} · ${CONFIG.agency} ${CONFIG.agencyReg} · © ${new Date().getFullYear()} ${CONFIG.name}. ${L1.rights}`;
+ $('#foot').textContent = [CONFIG.name, CONFIG.ren, (CONFIG.agency + ' ' + CONFIG.agencyReg).trim(), `© ${new Date().getFullYear()} ${CONFIG.name}. ${L1.rights}`].filter(Boolean).join(' · ');
  $('#dx').textContent = L1.close; $('#nb').textContent = L1.nbrs; $('#dhint').textContent = L1.drag;
 }
 function render(){ chrome(); filters(); drawMap(); if (st.open) detail(PROJECTS.find(x => x.id === st.open)); else list() }

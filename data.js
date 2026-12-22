@@ -1,10 +1,10 @@
 // ===== 你的资料（上线前一定要填） =====
 const CONFIG = {
   name: 'Asley',
-  whatsapp: '60XXXXXXXXX',        // WhatsApp 号码，60 开头，不要 + 和空格，例如 60123456789
-  ren: 'REN XXXXX',               // 你的 REN 号码
+  whatsapp: '601158511154',        // WhatsApp 号码，60 开头，不要 + 和空格，例如 60123456789
+  ren: '',                        // 你的 REN 号码
   agency: 'IPG Realty (Melaka)',  // 公司名
-  agencyReg: 'E (X) XXXX'         // 公司注册号
+  agencyReg: 'MC00059'           // 公司注册号
 };
 
 // ===== 地区（只到地区，不是项目准确位置） =====
