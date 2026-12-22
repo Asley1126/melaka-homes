@@ -60,6 +60,10 @@ h2{font-size:22px;margin:0 0 2px;line-height:1.2}
 .btn{font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
 .cta{position:sticky;bottom:0;background:linear-gradient(transparent,#fff 30%);padding:18px 0 4px}
 .cta .wa{width:100%;justify-content:center;font-size:16px}
+.plh{font-size:17px;margin:18px 0 0}
+.plans figure{flex:none;width:72%;margin:0;scroll-snap-align:center}
+.plans img{width:100%;aspect-ratio:auto;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.plans figcaption{font-size:14px;font-weight:600;text-align:center;margin-top:4px}
 .fine{font-size:13px;color:var(--mute);margin:14px 0 0}
 footer{font-size:13px;color:var(--mute);padding:14px 16px;border-top:1px solid var(--line);margin-top:auto}
 .tagpin{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;cursor:pointer;font-family:Inter,sans-serif}
@@ -71,7 +75,7 @@ footer{font-size:13px;color:var(--mute);padding:14px 16px;border-top:1px solid v
 dialog{border:0;padding:0;border-radius:18px;width:min(960px,96vw);max-height:94vh}
 dialog::backdrop{background:#000a}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
-.stage{position:relative;height:min(62vh,560px);background:linear-gradient(#e9f1f6,#f8f6f2);touch-action:none;cursor:grab}
+.stage{position:relative;overflow:hidden;height:min(62vh,560px);background:linear-gradient(#e9f1f6,#f8f6f2);touch-action:none;cursor:grab}
 .stage canvas{display:block;width:100%;height:100%}
 .lbl{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:600;background:#fff;padding:3px 8px;border-radius:8px;border:1px solid var(--line);pointer-events:none;white-space:nowrap}
 .df{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 14px;font-size:14px;color:var(--mute);align-items:center}
@@ -97,7 +101,7 @@ dialog::backdrop{background:#000a}
 <dialog id="dlg">
  <div class="dh"><b id="dt"></b><button class="btn" id="dx"></button></div>
  <div class="stage" id="stage"></div>
- <div class="df"><span id="dhint"></span><button class="chip" id="nb" aria-pressed="true"></button><span id="dinfo"></span></div>
+ <div class="df"><span id="dhint"></span><button class="chip" id="md"></button><button class="chip" id="nb" aria-pressed="true"></button><span id="dinfo"></span></div>
 </dialog>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

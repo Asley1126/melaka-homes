@@ -1,20 +1,20 @@
 (() => {
 const T = {
- en:{soonT:'New projects coming soon',soon:'I\'m adding new Melaka projects one by one. WhatsApp me for the latest list and prices.',rights:'All rights reserved. Photos and content may not be copied or reused.',tag:'New landed homes around Melaka',all:'All',single:'Single storey',double:'Double storey',semid:'Semi-D / Cluster',bumi:'Bumi price',nb:'Non-Bumi price',any:'Any budget',under:'Under',
+ en:{inside:'Inside',outside:'Outside',planT:'Floor plan',su:'Show unit photos: furniture and renovation are for display only.',rm:{living:'Living',dining:'Dining',kitchen:'Kitchen',master:'Master',bed:'Bedroom',bath:'Bath',yard:'Yard',utility:'Utility'},soonT:'New projects coming soon',soon:'I\'m adding new Melaka projects one by one. WhatsApp me for the latest list and prices.',rights:'All rights reserved. Photos and content may not be copied or reused.',tag:'New landed homes around Melaka',all:'All',single:'Single storey',double:'Double storey',semid:'Semi-D / Cluster',bumi:'Bumi price',nb:'Non-Bumi price',any:'Any budget',under:'Under',
   allAreas:'All areas',projects:'projects',showing:'Net price',back:'← Back',backAll:'← All areas',from:'from',view3d:'3D view',sqft:'sqft',sqftNA:'Size to be updated',
   noPhotos:'Show unit photos coming soon — WhatsApp me for photos & video.',noMatch:'No project matches these filters. Try another budget or type.',
   waTop:'WhatsApp',waCta:'WhatsApp me about this project',waAsk:'Ask me',
   waMsg:(p,u)=>`Hi ${CONFIG.name}, I'm interested in ${p}${u?' ('+u+')':''}. Can share more details?`,waGen:`Hi ${CONFIG.name}, I'm looking for a new home in Melaka.`,
   fine:'Net prices after rebate, subject to developer\'s latest price list. Map shows the general area only, not the exact site. 3D is an estimated block model from lot size, not the official design.',
   drag:'Drag to rotate · pinch or scroll to zoom',nbrs:'Neighbours',close:'Close',porch:'Car porch',back2:n=>`Back yard ~${n} ft`,wide:n=>`${n} ft wide`,info:(w,d,hw,hd,f)=>`Land ${w}×${d} ft · house ~${hw}×${hd} ft · ${f} storey`},
- ms:{soonT:'Projek baru akan datang',soon:'Saya sedang tambah projek baru di Melaka satu persatu. WhatsApp saya untuk senarai dan harga terkini.',rights:'Hak cipta terpelihara. Gambar dan kandungan tidak boleh disalin atau diguna semula.',tag:'Rumah baru landed sekitar Melaka',all:'Semua',single:'Setingkat',double:'Dua tingkat',semid:'Semi-D / Cluster',bumi:'Harga Bumi',nb:'Harga Non-Bumi',any:'Semua bajet',under:'Bawah',
+ ms:{inside:'Dalam',outside:'Luar',planT:'Pelan lantai',su:'Gambar show unit: perabot dan ubah suai untuk paparan sahaja.',rm:{living:'Ruang tamu',dining:'Ruang makan',kitchen:'Dapur',master:'Bilik utama',bed:'Bilik',bath:'Bilik air',yard:'Yard',utility:'Utiliti'},soonT:'Projek baru akan datang',soon:'Saya sedang tambah projek baru di Melaka satu persatu. WhatsApp saya untuk senarai dan harga terkini.',rights:'Hak cipta terpelihara. Gambar dan kandungan tidak boleh disalin atau diguna semula.',tag:'Rumah baru landed sekitar Melaka',all:'Semua',single:'Setingkat',double:'Dua tingkat',semid:'Semi-D / Cluster',bumi:'Harga Bumi',nb:'Harga Non-Bumi',any:'Semua bajet',under:'Bawah',
   allAreas:'Semua kawasan',projects:'projek',showing:'Harga net',back:'← Kembali',backAll:'← Semua kawasan',from:'dari',view3d:'Lihat 3D',sqft:'kaki persegi',sqftNA:'Saiz akan dikemas kini',
   noPhotos:'Gambar show unit akan datang — WhatsApp saya untuk gambar & video.',noMatch:'Tiada projek untuk pilihan ini. Cuba bajet atau jenis lain.',
   waTop:'WhatsApp',waCta:'WhatsApp saya tentang projek ini',waAsk:'Tanya saya',
   waMsg:(p,u)=>`Hi ${CONFIG.name}, saya berminat dengan ${p}${u?' ('+u+')':''}. Boleh share lebih details?`,waGen:`Hi ${CONFIG.name}, saya sedang cari rumah baru di Melaka.`,
   fine:'Harga net selepas rebat, tertakluk kepada senarai harga terkini pemaju. Pin peta hanya tunjuk kawasan umum. 3D ialah model anggaran dari saiz lot, bukan reka bentuk rasmi.',
   drag:'Seret untuk pusing · cubit atau scroll untuk zoom',nbrs:'Jiran',close:'Tutup',porch:'Porch kereta',back2:n=>`Halaman belakang ~${n} kaki`,wide:n=>`Lebar ${n} kaki`,info:(w,d,hw,hd,f)=>`Tanah ${w}×${d} kaki · rumah ~${hw}×${hd} kaki · ${f} tingkat`},
- zh:{soonT:'新项目即将上线',soon:'我正在一个一个加入马六甲的新项目，可以先 WhatsApp 我拿最新的项目和价格。',rights:'版权所有，图片与内容不得复制或转用。',tag:'马六甲新房 landed 项目',all:'全部',single:'单层',double:'双层',semid:'Semi-D / Cluster',bumi:'Bumi 价',nb:'Non-Bumi 价',any:'不限预算',under:'以下',
+ zh:{inside:'室内',outside:'外观',planT:'Floor plan 平面图',su:'Show unit 照片：家具和装修只供展示。',rm:{living:'客厅',dining:'饭厅',kitchen:'厨房',master:'主人房',bed:'房间',bath:'厕所',yard:'后院',utility:'储物间'},soonT:'新项目即将上线',soon:'我正在一个一个加入马六甲的新项目，可以先 WhatsApp 我拿最新的项目和价格。',rights:'版权所有，图片与内容不得复制或转用。',tag:'马六甲新房 landed 项目',all:'全部',single:'单层',double:'双层',semid:'Semi-D / Cluster',bumi:'Bumi 价',nb:'Non-Bumi 价',any:'不限预算',under:'以下',
   allAreas:'全部地区',projects:'个项目',showing:'NET 价',back:'← 返回',backAll:'← 全部地区',from:'起',view3d:'看 3D',sqft:'sqft',sqftNA:'面积待更新',
   noPhotos:'Show unit 照片即将更新，可以先 WhatsApp 我拿照片和视频。',noMatch:'这个条件下没有项目，换个预算或类型试试。',
   waTop:'WhatsApp',waCta:'WhatsApp 我了解这个项目',waAsk:'问我',
@@ -36,6 +36,8 @@ const pr = u => st.race === 'bumi' ? u[2] : u[3];
 const isSemi = (p,u) => /Semi|Cluster/.test(u[4]||'') || p.k !== 'terrace';
 function units(p){ return p.u.filter(u => { const v = pr(u); if (v == null || v > st.budget) return false;
  if (st.type==='single') return p.t==='single'; if (st.type==='double') return p.t==='double'; if (st.type==='semid') return isSemi(p,u); return true }) }
+const doneOf = p => p.done && typeof p.done === 'object' ? p.done[st.race] : p.done;
+const feats = p => [...(p.f||[]), ...((p.fx||{})[st.race]||[])];
 const vis = () => PROJECTS.filter(p => units(p).length);
 const waLink = txt => 'https://wa.me/' + CONFIG.whatsapp.replace(/\D/g,'') + '?text=' + encodeURIComponent(txt);
 
@@ -96,7 +98,7 @@ function list(){
   return `<button class="item" data-p="${esc(p.id)}"><b>${esc(p.name)}</b>
    <span class="meta">${esc(p.area)} · ${p.t==='single'?L1.single:L1.double} · ${us.map(u=>esc(u[0])).join(' / ')}</span><br>
    <span class="price">${lang==='zh'?rm(lo)+(us.length>1?' '+L1.from:''):(us.length>1?L1.from+' ':'')+rm(lo)}</span>
-   <span class="tags">${p.done?`<span class="tag">${esc(p.done)}</span>`:''}${p.ten?`<span class="tag g">${esc(p.ten)}</span>`:''}</span></button>` }).join('')
+   <span class="tags">${doneOf(p)?`<span class="tag">${esc(doneOf(p))}</span>`:''}${p.ten?`<span class="tag g">${esc(p.ten)}</span>`:''}</span></button>` }).join('')
   : `<p class="meta">${L1.noMatch}</p>`}</div>
  <p class="fine">${L1.fine}</p>`;
 }
@@ -105,16 +107,16 @@ function detail(p){
  $('#panel').innerHTML = `<button class="back" id="bk">${L1.back}</button>
  <h2>${esc(p.name)}</h2>
  <div class="meta">${esc(p.area)} · ${p.t==='single'?L1.single:L1.double}${p.rooms?' · '+esc(p.rooms):''}</div>
- <div class="tags">${p.done?`<span class="tag">${esc(p.done)}</span>`:''}${p.ten?`<span class="tag g">${esc(p.ten)}</span>`:''}</div>
- ${(p.photos&&p.photos.length) ? `<div class="gal">${p.photos.map((s,i)=>`<img src="${esc(s)}" alt="${esc(p.name)} show unit ${i+1}" loading="lazy">`).join('')}</div>` : `<div class="nogal">${L1.noPhotos}</div>`}
- <ul class="feat">${(p.f||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <div class="tags">${doneOf(p)?`<span class="tag">${esc(doneOf(p))}</span>`:''}${p.ten?`<span class="tag g">${esc(p.ten)}</span>`:''}</div>
+ ${(p.photos&&p.photos.length) ? `<div class="gal">${p.photos.map((s,i)=>`<img src="${esc(s)}" alt="${esc(p.name)} show unit ${i+1}" loading="lazy">`).join('')}</div><p class="fine" style="margin-top:6px">${L1.su}</p>` : `<div class="nogal">${L1.noPhotos}</div>`}
+ <ul class="feat">${feats(p).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <div class="units">${us.map(u => { const i = p.u.indexOf(u);
   return `<div class="unit"><div><div class="sz">${esc(u[0])}${u[4]?' · '+esc(u[4]):''}</div>
    <div class="meta">${u[1]?u[1].toLocaleString()+' '+L1.sqft:L1.sqftNA}</div>
    <div class="price">${rm(pr(u))}</div></div>
    <button class="btn" data-3d="${i}">${L1.view3d}</button></div>` }).join('')}</div>
- ${p.floorplan?`<img src="${esc(p.floorplan)}" alt="Floor plan" style="width:100%;border-radius:12px;border:1px solid var(--line)" loading="lazy">`:''}
- <div class="cta"><a class="wa" target="_blank" rel="noopener" href="${esc(waLink(L1.waMsg(p.name, us.map(u=>u[0]+(u[4]?' '+u[4]:'')).join(', '))))}">${waIcon}${L1.waCta}</a></div>
+ ${(p.plans||[]).length?`<h3 class="plh">${L1.planT}</h3><div class="gal plans">${p.plans.map(([n,src])=>`<figure><img src="${esc(src)}" alt="${esc(n)} floor plan" loading="lazy"><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div>`:''}
+ <div class="cta"><a class="wa" target="_blank" rel="noopener" href="${esc(waLink(L1.waMsg(p.name, us.map(u=>u[0]).join(', '))))}">${waIcon}${L1.waCta}</a></div>
  <p class="fine">${L1.fine}</p>`;
 }
 function chrome(){
@@ -142,14 +144,18 @@ $('#panel').addEventListener('click', e => { const b = e.target.closest('button'
 
 /* ---------- 3D ---------- */
 const dlg = $('#dlg'), stage = $('#stage'); let R = null;
-function open3d(p,u){
+let cur = null, inside = true;
+function open3d(p,u){ cur = [p,u]; inside = !!PLANS[u[5]]; draw3d() }
+function draw3d(){ const [p,u] = cur;
  const [w,d] = u[0].split('x').map(Number);
  const semi = /Semi/.test(u[4]||'') || (p.k==='semid' && !u[4]), cluster = /Cluster/.test(u[4]||''), corner = /Corner/.test(u[4]||'');
  const floors = p.t==='double' ? 2 : 1;
- $('#dt').textContent = `${p.name} · ${u[0]}${u[4]?' '+u[4]:''}`;
- dlg.showModal();
+ const plan = PLANS[u[5]] || null;
+ $('#dt').textContent = `${p.name} · ${u[0]}`;
+ $('#md').hidden = !plan; $('#md').textContent = inside ? t().outside : t().inside;
+ if (!dlg.open) dlg.showModal();
  if (!window.THREE) { stage.textContent = '3D failed to load.'; return }
- build({ w, d, floors, sqft:u[1], semi, cluster, corner, ceil:p.ceil||11 });
+ build({ w, d, floors, sqft:u[1], semi, cluster, corner, ceil:p.ceil||11, plan, inside:inside && !!plan });
  $('#dinfo').textContent = t().info(w, d, R.hw, Math.round(R.hd), floors);
 }
 function build(o){
@@ -163,10 +169,10 @@ function build(o){
  Object.assign(sun.shadow.camera, { left:-150, right:150, top:150, bottom:-150, far:500 }); scene.add(sun);
  const M = c => new THREE.MeshStandardMaterial({ color:c, roughness:.85 });
  const box = (w,h,d,m,x,y,z,g=scene) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); b.position.set(x,y,z); b.castShadow = b.receiveShadow = true; g.add(b); return b };
- const { w, d, floors } = o, fh = o.ceil+1, front = 20;
- const hw = o.semi||o.corner ? w-10 : o.cluster ? w-6 : w;
+ const { w, d, floors } = o, fh = o.ceil+1, front = o.plan ? Math.max(8, d - o.plan.d) : 20;
+ const hw = o.plan ? Math.min(o.plan.w, w) : o.semi||o.corner ? w-10 : o.cluster ? w-6 : w;
  const fp = o.sqft ? o.sqft/floors*(floors===2?1.08:1) : (d-front-12)*hw*.9;
- const hd = Math.max(26, Math.min(fp/hw, d-front-8));
+ const hd = o.plan ? o.plan.d : Math.max(26, Math.min(fp/hw, d-front-8));
  const hx = o.semi||o.corner ? (w-hw)/2 : 0;
  const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000,3000), M(0xe9e6df)); ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
  const z0 = -d/2;
@@ -174,15 +180,26 @@ function build(o){
  box(w,.7,front,M(0xcfcac2),0,.35,z0+front/2);
  const wallC = 0xf6f3ee, roofC = 0xa94a37, house = new THREE.Group(); scene.add(house);
  const bodyH = fh*floors;
+ const glass = new THREE.MeshStandardMaterial({ color:0x456b80, roughness:.2, metalness:.3 });
+ const rlabs = [];
+ if (o.inside) {
+  const col = { living:0xe9dcc6, dining:0xe9dcc6, master:0xcfb48f, bed:0xd8c2a0, kitchen:0xdde1e4, bath:0xb9c3cb, yard:0xc6ccd1, utility:0xc6ccd1 };
+  const wm = M(wallC), wh = 8, hz = z0+front;
+  for (const [k,x,z,rw,rd] of o.plan.rooms) { const cx = hx + hw/2 - x - rw/2, cz = hz + z + rd/2;
+   box(rw-.2,.3,rd-.2,M(col[k]||0xdddddd),cx,.75,cz,house);
+   box(rw,wh,.35,wm,cx,wh/2+.6,hz+z,house); box(rw,wh,.35,wm,cx,wh/2+.6,hz+z+rd,house);
+   box(.35,wh,rd,wm,cx-rw/2,wh/2+.6,cz,house); box(.35,wh,rd,wm,cx+rw/2,wh/2+.6,cz,house);
+   rlabs.push([L1.rm[k]||k, new THREE.Vector3(cx,1.5,cz)]) }
+ } else {
  box(hw,bodyH,hd,M(wallC),hx,bodyH/2+.6,z0+front+hd/2,house);
  const sh = new THREE.Shape(); sh.moveTo(-hw/2-1,0); sh.lineTo(hw/2+1,0); sh.lineTo(0,9); sh.lineTo(-hw/2-1,0);
  const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{ depth:hd+3, bevelEnabled:false }), M(roofC)); roof.position.set(hx,bodyH+.6,z0+front-1.5); roof.castShadow = true; house.add(roof);
  box(hw,.8,front-4,M(roofC),hx,fh+.6,z0+front-(front-4)/2);
- [-1,1].forEach(s => box(.8,fh,.8,M(wallC),hx+s*(hw/2-1),fh/2+.6,z0+5));
- const glass = new THREE.MeshStandardMaterial({ color:0x456b80, roughness:.2, metalness:.3 });
  for (let f = 0; f < floors; f++) { const y = f*fh+fh*.55+.6;
   if (f===0) { box(3.5,7.5,.3,M(0x6b4a33),hx-hw/4,4.4,z0+front-.1); box(hw*.35,4.5,.3,glass,hx+hw/5,y,z0+front-.1) }
   else box(hw*.6,4.5,.3,glass,hx,y,z0+front-.1) }
+ }
+ [-1,1].forEach(s => box(.8,fh,.8,M(wallC),hx+s*(hw/2-1),fh/2+.6,z0+5));
  const car = new THREE.Group(); scene.add(car);
  box(6,3,13,M(0x2f3a44),0,2.2,0,car); box(5.4,2.4,7,glass,0,4.8,-.5,car); car.position.set(hx,0,z0+front/2+1);
  const fm = M(0x6f747b); box(w,3,.4,fm,0,2,z0); box(w,4,.4,fm,0,2.5,-z0);
@@ -192,12 +209,14 @@ function build(o){
  sides.forEach(s => { box(w,.6,d,M(0xa3bf93),s*w,.3,0,nbs);
   box(o.semi?hw:w,bodyH,hd,ghost,s*w-(o.semi?(w-hw)/2:0),bodyH/2+.6,z0+front+hd/2,nbs) });
  if (!o.semi && !o.cluster && !o.corner) [-2,2].forEach(s => box(w,bodyH,hd,ghost,s*w,bodyH/2+.6,z0+front+hd/2,nbs));
+ nbs.traverse(m => { if (m.isMesh && m.material.transparent) m.castShadow = false });
+ if (o.inside) $('#nb').setAttribute('aria-pressed', false);
  nbs.visible = $('#nb').getAttribute('aria-pressed') === 'true';
  const backLen = d-front-hd;
- const Ls = [[L1.porch, new THREE.Vector3(hx,fh+4,z0+front/2)], [L1.back2(Math.round(backLen)), new THREE.Vector3(0,2,d/2-backLen/2)], [L1.wide(w), new THREE.Vector3(0,1,z0-3)]];
- if (backLen < 6) Ls.splice(1,1);
+ const Ls = [...rlabs, [L1.porch, new THREE.Vector3(hx,o.inside?2:fh+4,z0+front/2)], [L1.back2(Math.round(backLen)), new THREE.Vector3(0,2,d/2-backLen/2)], [L1.wide(w), new THREE.Vector3(0,1,z0-3)]];
+ if (backLen < 6) Ls.splice(rlabs.length+1,1);
  const labs = Ls.map(([s]) => { const e = document.createElement('div'); e.className = 'lbl'; e.textContent = s; stage.appendChild(e); return e });
- let th = -0.75, ph = 0.95, dist = Math.max(w,d)*1.35+30, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let th = -0.75, ph = o.inside ? .6 : .95, dist = Math.max(w,d)*(o.inside?.9:1.35)+(o.inside?20:30), auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
  const ptr = new Map(); let pinch = 0; const el = ren.domElement;
  el.onpointerdown = e => { el.setPointerCapture(e.pointerId); ptr.set(e.pointerId,[e.clientX,e.clientY]); auto = false; stage.style.cursor = 'grabbing' };
  el.onpointermove = e => { if (!ptr.has(e.pointerId)) return; const [px,py] = ptr.get(e.pointerId); ptr.set(e.pointerId,[e.clientX,e.clientY]);
@@ -214,6 +233,7 @@ function build(o){
  const ro = new ResizeObserver(() => { const a = stage.clientWidth, b = stage.clientHeight; if (!a||!b) return; ren.setSize(a,b); cam.aspect = a/b; cam.updateProjectionMatrix() }); ro.observe(stage);
  R = { hw, hd, nbs, stop(){ cancelAnimationFrame(raf); ro.disconnect(); ren.dispose() } };
 }
+$('#md').onclick = () => { inside = !inside; draw3d() };
 $('#nb').onclick = () => { const on = $('#nb').getAttribute('aria-pressed') !== 'true'; $('#nb').setAttribute('aria-pressed', on); if (R) R.nbs.visible = on };
 $('#dx').onclick = () => dlg.close();
 dlg.addEventListener('close', () => { if (R) { R.stop(); R = null; stage.innerHTML = '' } });
