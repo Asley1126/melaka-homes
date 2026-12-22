@@ -1,20 +1,20 @@
 (() => {
 const T = {
- en:{rights:'All rights reserved. Photos and content may not be copied or reused.',tag:'New landed homes around Melaka',all:'All',single:'Single storey',double:'Double storey',semid:'Semi-D / Cluster',bumi:'Bumi price',nb:'Non-Bumi price',any:'Any budget',under:'Under',
+ en:{soonT:'New projects coming soon',soon:'I\'m adding new Melaka projects one by one. WhatsApp me for the latest list and prices.',rights:'All rights reserved. Photos and content may not be copied or reused.',tag:'New landed homes around Melaka',all:'All',single:'Single storey',double:'Double storey',semid:'Semi-D / Cluster',bumi:'Bumi price',nb:'Non-Bumi price',any:'Any budget',under:'Under',
   allAreas:'All areas',projects:'projects',showing:'Net price',back:'← Back',backAll:'← All areas',from:'from',view3d:'3D view',sqft:'sqft',sqftNA:'Size to be updated',
   noPhotos:'Show unit photos coming soon — WhatsApp me for photos & video.',noMatch:'No project matches these filters. Try another budget or type.',
   waTop:'WhatsApp',waCta:'WhatsApp me about this project',waAsk:'Ask me',
   waMsg:(p,u)=>`Hi ${CONFIG.name}, I'm interested in ${p}${u?' ('+u+')':''}. Can share more details?`,waGen:`Hi ${CONFIG.name}, I'm looking for a new home in Melaka.`,
-  fine:'Net prices after rebate, subject to developer\'s latest price list. Map pins show the general area only. 3D is an estimated block model from lot size, not the official design.',
+  fine:'Net prices after rebate, subject to developer\'s latest price list. Map shows the general area only, not the exact site. 3D is an estimated block model from lot size, not the official design.',
   drag:'Drag to rotate · pinch or scroll to zoom',nbrs:'Neighbours',close:'Close',porch:'Car porch',back2:n=>`Back yard ~${n} ft`,wide:n=>`${n} ft wide`,info:(w,d,hw,hd,f)=>`Land ${w}×${d} ft · house ~${hw}×${hd} ft · ${f} storey`},
- ms:{rights:'Hak cipta terpelihara. Gambar dan kandungan tidak boleh disalin atau diguna semula.',tag:'Rumah baru landed sekitar Melaka',all:'Semua',single:'Setingkat',double:'Dua tingkat',semid:'Semi-D / Cluster',bumi:'Harga Bumi',nb:'Harga Non-Bumi',any:'Semua bajet',under:'Bawah',
+ ms:{soonT:'Projek baru akan datang',soon:'Saya sedang tambah projek baru di Melaka satu persatu. WhatsApp saya untuk senarai dan harga terkini.',rights:'Hak cipta terpelihara. Gambar dan kandungan tidak boleh disalin atau diguna semula.',tag:'Rumah baru landed sekitar Melaka',all:'Semua',single:'Setingkat',double:'Dua tingkat',semid:'Semi-D / Cluster',bumi:'Harga Bumi',nb:'Harga Non-Bumi',any:'Semua bajet',under:'Bawah',
   allAreas:'Semua kawasan',projects:'projek',showing:'Harga net',back:'← Kembali',backAll:'← Semua kawasan',from:'dari',view3d:'Lihat 3D',sqft:'kaki persegi',sqftNA:'Saiz akan dikemas kini',
   noPhotos:'Gambar show unit akan datang — WhatsApp saya untuk gambar & video.',noMatch:'Tiada projek untuk pilihan ini. Cuba bajet atau jenis lain.',
   waTop:'WhatsApp',waCta:'WhatsApp saya tentang projek ini',waAsk:'Tanya saya',
   waMsg:(p,u)=>`Hi ${CONFIG.name}, saya berminat dengan ${p}${u?' ('+u+')':''}. Boleh share lebih details?`,waGen:`Hi ${CONFIG.name}, saya sedang cari rumah baru di Melaka.`,
   fine:'Harga net selepas rebat, tertakluk kepada senarai harga terkini pemaju. Pin peta hanya tunjuk kawasan umum. 3D ialah model anggaran dari saiz lot, bukan reka bentuk rasmi.',
   drag:'Seret untuk pusing · cubit atau scroll untuk zoom',nbrs:'Jiran',close:'Tutup',porch:'Porch kereta',back2:n=>`Halaman belakang ~${n} kaki`,wide:n=>`Lebar ${n} kaki`,info:(w,d,hw,hd,f)=>`Tanah ${w}×${d} kaki · rumah ~${hw}×${hd} kaki · ${f} tingkat`},
- zh:{rights:'版权所有，图片与内容不得复制或转用。',tag:'马六甲新房 landed 项目',all:'全部',single:'单层',double:'双层',semid:'Semi-D / Cluster',bumi:'Bumi 价',nb:'Non-Bumi 价',any:'不限预算',under:'以下',
+ zh:{soonT:'新项目即将上线',soon:'我正在一个一个加入马六甲的新项目，可以先 WhatsApp 我拿最新的项目和价格。',rights:'版权所有，图片与内容不得复制或转用。',tag:'马六甲新房 landed 项目',all:'全部',single:'单层',double:'双层',semid:'Semi-D / Cluster',bumi:'Bumi 价',nb:'Non-Bumi 价',any:'不限预算',under:'以下',
   allAreas:'全部地区',projects:'个项目',showing:'NET 价',back:'← 返回',backAll:'← 全部地区',from:'起',view3d:'看 3D',sqft:'sqft',sqftNA:'面积待更新',
   noPhotos:'Show unit 照片即将更新，可以先 WhatsApp 我拿照片和视频。',noMatch:'这个条件下没有项目，换个预算或类型试试。',
   waTop:'WhatsApp',waCta:'WhatsApp 我了解这个项目',waAsk:'问我',
@@ -40,45 +40,61 @@ const vis = () => PROJECTS.filter(p => units(p).length);
 const waLink = txt => 'https://wa.me/' + CONFIG.whatsapp.replace(/\D/g,'') + '?text=' + encodeURIComponent(txt);
 
 /* ---------- map ---------- */
-const map = L.map('map', { zoomControl:true, scrollWheelZoom:true });
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-map.fitBounds(L.latLngBounds(Object.values(AREAS).map(a => a.ll)), { padding:[40,40] });
-const markers = {}, rings = {};
-for (const [k,a] of Object.entries(AREAS)) {
- rings[k] = L.circle(a.ll, { radius:1500, color:'#a63a2b', weight:1, fillOpacity:.06, interactive:false }).addTo(map);
- markers[k] = L.marker(a.ll, { keyboard:true, title:a.n }).addTo(map).on('click', () => {
-  st.area = st.area === k ? null : k; st.open = null; render();
-  if (st.area) map.flyTo(a.ll, 14, { duration:.6 });
-  if (innerWidth <= 860) $('aside').scrollIntoView({ behavior:'smooth' });
- });
-}
+const areaOf = p => p.area;
+const areas = () => [...new Set(PROJECTS.map(areaOf))];
+const short = v => 'RM' + Math.round(v/1000) + 'k';
+const map = new maplibregl.Map({ container:'map', style:'https://tiles.openfreemap.org/styles/positron', center:[102.26,2.25], zoom:11, attributionControl:{ compact:true } });
+map.addControl(new maplibregl.NavigationControl({ showCompass:false }), 'top-left');
+const ring = (ll, km) => { const pts = []; for (let i = 0; i <= 48; i++) { const a = i/48*2*Math.PI;
+ pts.push([ll[1] + km/111.32/Math.cos(ll[0]*Math.PI/180)*Math.cos(a), ll[0] + km/110.57*Math.sin(a)]) } return pts };
+const bounds = ps => ps.reduce((b,p) => b.extend([p.ll[1],p.ll[0]]), new maplibregl.LngLatBounds([ps[0].ll[1],ps[0].ll[0]],[ps[0].ll[1],ps[0].ll[0]]));
+const fitTo = ps => { if (!ps.length) return; if (ps.length === 1) map.flyTo({ center:[ps[0].ll[1],ps[0].ll[0]], zoom:13.5, duration:600 });
+ else map.fitBounds(bounds(ps), { padding:{ top:80, bottom:40, left:50, right:50 }, maxZoom:13.5, duration:600 }) };
+const markers = {};
+map.on('load', () => {
+ map.addSource('rings', { type:'geojson', data:{ type:'FeatureCollection', features:[] } });
+ map.addLayer({ id:'ring-fill', type:'fill', source:'rings', paint:{ 'fill-color':'#a63a2b', 'fill-opacity':.08 } });
+ map.addLayer({ id:'ring-line', type:'line', source:'rings', paint:{ 'line-color':'#a63a2b', 'line-width':1.2, 'line-dasharray':[2,2] } });
+ drawMap(); if (PROJECTS.length) fitTo(PROJECTS);
+});
 function drawMap(){
- const cnt = {}; vis().forEach(p => cnt[p.a] = (cnt[p.a]||0)+1);
- for (const [k,a] of Object.entries(AREAS)) {
-  const n = cnt[k]||0, m = markers[k];
-  m.setIcon(L.divIcon({ className:'pin'+(st.area===k?' on':''), iconSize:[34,34], iconAnchor:[17,17], html:`<div>${n}</div><span>${esc(a.n)}</span>` }));
-  m.setOpacity(n ? 1 : .35); rings[k].setStyle({ opacity:n?1:.2, fillOpacity:n?.06:0 });
+ const v = new Set(vis().map(p => p.id));
+ const src = map.getSource && map.getSource('rings');
+ if (src) src.setData({ type:'FeatureCollection', features:PROJECTS.filter(p => v.has(p.id)).map(p => ({ type:'Feature', properties:{}, geometry:{ type:'Polygon', coordinates:[ring(p.ll,.8)] } })) });
+ for (const p of PROJECTS) {
+  let m = markers[p.id];
+  if (!m) { const el = document.createElement('button'); el.className = 'tagpin'; el.type = 'button';
+   el.onclick = e => { e.stopPropagation(); st.open = p.id; render(); map.flyTo({ center:[p.ll[1],p.ll[0]], zoom:Math.max(map.getZoom(),13.5), duration:600 }); if (innerWidth <= 860) $('aside').scrollIntoView({ behavior:'smooth' }) };
+   m = markers[p.id] = new maplibregl.Marker({ element:el, anchor:'bottom' }).setLngLat([p.ll[1],p.ll[0]]).addTo(map) }
+  const us = units(p), el = m.getElement();
+  el.hidden = !v.has(p.id);
+  if (us.length) { el.innerHTML = `<b>${esc(short(Math.min(...us.map(pr))))}</b><span>${esc(p.area)}</span>`; el.setAttribute('aria-label', p.name) }
+  el.classList.toggle('on', st.open === p.id);
  }
 }
 
 /* ---------- panel ---------- */
 function filters(){
  const L1 = t(), b = (k,v,txt) => `<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${txt}</button>`;
+ $('#filters').hidden = !PROJECTS.length;
  $('#filters').innerHTML = b('type','all',L1.all)+b('type','single',L1.single)+b('type','double',L1.double)+b('type','semid',L1.semid)
   + b('race','bumi',L1.bumi)+b('race','nb',L1.nb)
   + `<select id="budget" aria-label="Budget">${[[9e9,L1.any],[300000],[400000],[500000]].map(([v,x]) =>
      `<option value="${v}"${st.budget==v?' selected':''}>${x || (lang==='zh' ? 'RM'+v/1000+'k '+L1.under : L1.under+' RM'+v/1000+'k')}</option>`).join('')}</select>`;
 }
-const cntA = k => vis().filter(p => p.a === k).length;
+const cntA = a => vis().filter(p => p.area === a).length;
 function list(){
- const L1 = t(); let ps = vis(); if (st.area) ps = ps.filter(p => p.a === st.area);
+ const L1 = t();
+ if (!PROJECTS.length) { $('#panel').innerHTML = `<h2>${L1.soonT}</h2><p class="meta">${L1.soon}</p>
+  <div class="cta"><a class="wa" target="_blank" rel="noopener" href="${esc(waLink(L1.waGen))}">${waIcon}${L1.waTop}</a></div>`; return }
+ let ps = vis(); if (st.area) ps = ps.filter(p => p.area === st.area);
  $('#panel').innerHTML = `${st.area?`<button class="back" id="all">${L1.backAll}</button>`:''}
- <h2>${esc(st.area ? AREAS[st.area].n : L1.allAreas)}</h2>
+ <h2>${esc(st.area || L1.allAreas)}</h2>
  <div class="meta">${ps.length} ${L1.projects} · ${st.race==='bumi'?L1.bumi:L1.nb} (${L1.showing})</div>
- ${st.area?'':`<div class="areas">${Object.entries(AREAS).filter(([k])=>cntA(k)).map(([k,a])=>`<button class="chip" data-area="${k}">${esc(a.n)} · ${cntA(k)}</button>`).join('')}</div>`}
+ ${st.area?'':`<div class="areas">${areas().filter(cntA).map(a=>`<button class="chip" data-area="${esc(a)}">${esc(a)} · ${cntA(a)}</button>`).join('')}</div>`}
  <div class="list">${ps.length ? ps.map(p => { const us = units(p), lo = Math.min(...us.map(pr));
-  return `<button class="item" data-p="${p.id}"><b>${esc(p.name)}</b>
-   <span class="meta">${esc(AREAS[p.a].n)} · ${p.t==='single'?L1.single:L1.double} · ${us.map(u=>esc(u[0])).join(' / ')}</span><br>
+  return `<button class="item" data-p="${esc(p.id)}"><b>${esc(p.name)}</b>
+   <span class="meta">${esc(p.area)} · ${p.t==='single'?L1.single:L1.double} · ${us.map(u=>esc(u[0])).join(' / ')}</span><br>
    <span class="price">${lang==='zh'?rm(lo)+(us.length>1?' '+L1.from:''):(us.length>1?L1.from+' ':'')+rm(lo)}</span>
    <span class="tags">${p.done?`<span class="tag">${esc(p.done)}</span>`:''}${p.ten?`<span class="tag g">${esc(p.ten)}</span>`:''}</span></button>` }).join('')
   : `<p class="meta">${L1.noMatch}</p>`}</div>
@@ -88,10 +104,10 @@ function detail(p){
  const L1 = t(), us = units(p);
  $('#panel').innerHTML = `<button class="back" id="bk">${L1.back}</button>
  <h2>${esc(p.name)}</h2>
- <div class="meta">${esc(AREAS[p.a].n)} · ${p.t==='single'?L1.single:L1.double}${p.rooms?' · '+esc(p.rooms):''}</div>
+ <div class="meta">${esc(p.area)} · ${p.t==='single'?L1.single:L1.double}${p.rooms?' · '+esc(p.rooms):''}</div>
  <div class="tags">${p.done?`<span class="tag">${esc(p.done)}</span>`:''}${p.ten?`<span class="tag g">${esc(p.ten)}</span>`:''}</div>
  ${(p.photos&&p.photos.length) ? `<div class="gal">${p.photos.map((s,i)=>`<img src="${esc(s)}" alt="${esc(p.name)} show unit ${i+1}" loading="lazy">`).join('')}</div>` : `<div class="nogal">${L1.noPhotos}</div>`}
- <ul class="feat">${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <ul class="feat">${(p.f||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <div class="units">${us.map(u => { const i = p.u.indexOf(u);
   return `<div class="unit"><div><div class="sz">${esc(u[0])}${u[4]?' · '+esc(u[4]):''}</div>
    <div class="meta">${u[1]?u[1].toLocaleString()+' '+L1.sqft:L1.sqftNA}</div>
@@ -117,10 +133,10 @@ $('#filters').addEventListener('click', e => { const b = e.target.closest('.chip
  if (st.open && !units(PROJECTS.find(x => x.id === st.open)).length) st.open = null; render() });
 $('#filters').addEventListener('change', e => { if (e.target.id === 'budget') { st.budget = +e.target.value; st.open = null; render() } });
 $('#panel').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
- if (b.id === 'all') { st.area = null; render(); map.flyToBounds(L.latLngBounds(Object.values(AREAS).map(a=>a.ll)), { padding:[40,40], duration:.6 }) }
- else if (b.dataset.area) { markers[b.dataset.area].fire('click') }
+ if (b.id === 'all') { st.area = null; render(); fitTo(vis()) }
+ else if (b.dataset.area) { st.area = b.dataset.area; st.open = null; render(); fitTo(vis().filter(p => p.area === st.area)) }
  else if (b.id === 'bk') { st.open = null; render() }
- else if (b.dataset.p) { st.open = b.dataset.p; render(); $('aside').scrollTop = 0; if (innerWidth <= 860) $('#panel').scrollIntoView({ behavior:'smooth' }) }
+ else if (b.dataset.p) { st.open = b.dataset.p; render(); const p = PROJECTS.find(x => x.id === st.open); map.flyTo({ center:[p.ll[1],p.ll[0]], zoom:Math.max(map.getZoom(),13.5), duration:600 }); $('aside').scrollTop = 0; if (innerWidth <= 860) $('#panel').scrollIntoView({ behavior:'smooth' }) }
  else if (b.dataset['3d'] != null) { const p = PROJECTS.find(x => x.id === st.open); open3d(p, p.u[+b.dataset['3d']]) }
 });
 
