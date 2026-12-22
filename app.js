@@ -1,20 +1,20 @@
 (() => {
 const T = {
- en:{tag:'New landed homes around Melaka',all:'All',single:'Single storey',double:'Double storey',semid:'Semi-D / Cluster',bumi:'Bumi price',nb:'Non-Bumi price',any:'Any budget',under:'Under',
+ en:{rights:'All rights reserved. Photos and content may not be copied or reused.',tag:'New landed homes around Melaka',all:'All',single:'Single storey',double:'Double storey',semid:'Semi-D / Cluster',bumi:'Bumi price',nb:'Non-Bumi price',any:'Any budget',under:'Under',
   allAreas:'All areas',projects:'projects',showing:'Net price',back:'← Back',backAll:'← All areas',from:'from',view3d:'3D view',sqft:'sqft',sqftNA:'Size to be updated',
   noPhotos:'Show unit photos coming soon — WhatsApp me for photos & video.',noMatch:'No project matches these filters. Try another budget or type.',
   waTop:'WhatsApp',waCta:'WhatsApp me about this project',waAsk:'Ask me',
   waMsg:(p,u)=>`Hi ${CONFIG.name}, I'm interested in ${p}${u?' ('+u+')':''}. Can share more details?`,waGen:`Hi ${CONFIG.name}, I'm looking for a new home in Melaka.`,
   fine:'Net prices after rebate, subject to developer\'s latest price list. Map pins show the general area only. 3D is an estimated block model from lot size, not the official design.',
   drag:'Drag to rotate · pinch or scroll to zoom',nbrs:'Neighbours',close:'Close',porch:'Car porch',back2:n=>`Back yard ~${n} ft`,wide:n=>`${n} ft wide`,info:(w,d,hw,hd,f)=>`Land ${w}×${d} ft · house ~${hw}×${hd} ft · ${f} storey`},
- ms:{tag:'Rumah baru landed sekitar Melaka',all:'Semua',single:'Setingkat',double:'Dua tingkat',semid:'Semi-D / Cluster',bumi:'Harga Bumi',nb:'Harga Non-Bumi',any:'Semua bajet',under:'Bawah',
+ ms:{rights:'Hak cipta terpelihara. Gambar dan kandungan tidak boleh disalin atau diguna semula.',tag:'Rumah baru landed sekitar Melaka',all:'Semua',single:'Setingkat',double:'Dua tingkat',semid:'Semi-D / Cluster',bumi:'Harga Bumi',nb:'Harga Non-Bumi',any:'Semua bajet',under:'Bawah',
   allAreas:'Semua kawasan',projects:'projek',showing:'Harga net',back:'← Kembali',backAll:'← Semua kawasan',from:'dari',view3d:'Lihat 3D',sqft:'kaki persegi',sqftNA:'Saiz akan dikemas kini',
   noPhotos:'Gambar show unit akan datang — WhatsApp saya untuk gambar & video.',noMatch:'Tiada projek untuk pilihan ini. Cuba bajet atau jenis lain.',
   waTop:'WhatsApp',waCta:'WhatsApp saya tentang projek ini',waAsk:'Tanya saya',
   waMsg:(p,u)=>`Hi ${CONFIG.name}, saya berminat dengan ${p}${u?' ('+u+')':''}. Boleh share lebih details?`,waGen:`Hi ${CONFIG.name}, saya sedang cari rumah baru di Melaka.`,
   fine:'Harga net selepas rebat, tertakluk kepada senarai harga terkini pemaju. Pin peta hanya tunjuk kawasan umum. 3D ialah model anggaran dari saiz lot, bukan reka bentuk rasmi.',
   drag:'Seret untuk pusing · cubit atau scroll untuk zoom',nbrs:'Jiran',close:'Tutup',porch:'Porch kereta',back2:n=>`Halaman belakang ~${n} kaki`,wide:n=>`Lebar ${n} kaki`,info:(w,d,hw,hd,f)=>`Tanah ${w}×${d} kaki · rumah ~${hw}×${hd} kaki · ${f} tingkat`},
- zh:{tag:'马六甲新房 landed 项目',all:'全部',single:'单层',double:'双层',semid:'Semi-D / Cluster',bumi:'Bumi 价',nb:'Non-Bumi 价',any:'不限预算',under:'以下',
+ zh:{rights:'版权所有，图片与内容不得复制或转用。',tag:'马六甲新房 landed 项目',all:'全部',single:'单层',double:'双层',semid:'Semi-D / Cluster',bumi:'Bumi 价',nb:'Non-Bumi 价',any:'不限预算',under:'以下',
   allAreas:'全部地区',projects:'个项目',showing:'NET 价',back:'← 返回',backAll:'← 全部地区',from:'起',view3d:'看 3D',sqft:'sqft',sqftNA:'面积待更新',
   noPhotos:'Show unit 照片即将更新，可以先 WhatsApp 我拿照片和视频。',noMatch:'这个条件下没有项目，换个预算或类型试试。',
   waTop:'WhatsApp',waCta:'WhatsApp 我了解这个项目',waAsk:'问我',
@@ -107,7 +107,7 @@ function chrome(){
  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
  $('#tagline').textContent = L1.tag;
  $('#waTop').innerHTML = waIcon + '<span>' + L1.waTop + '</span>'; $('#waTop').href = waLink(L1.waGen);
- $('#foot').textContent = `${CONFIG.name} · ${CONFIG.ren} · ${CONFIG.agency} ${CONFIG.agencyReg}`;
+ $('#foot').textContent = `${CONFIG.name} · ${CONFIG.ren} · ${CONFIG.agency} ${CONFIG.agencyReg} · © ${new Date().getFullYear()} ${CONFIG.name}. ${L1.rights}`;
  $('#dx').textContent = L1.close; $('#nb').textContent = L1.nbrs; $('#dhint').textContent = L1.drag;
 }
 function render(){ chrome(); filters(); drawMap(); if (st.open) detail(PROJECTS.find(x => x.id === st.open)); else list() }
